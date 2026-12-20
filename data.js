@@ -1,0 +1,25 @@
+const projects=[
+['BMW Group · Global Executive Dashboard',1,'Four Power BI pages track deliveries, BEV share and the EBIT corridor across FY 2024–25.','BMW GROUP','Executive overview','#101e33','#55baff'],
+['Adventure Works Cycles',1,'Sales targets, weekly profit forecasts, returns and customer demographics across eight related tables.','ADVENTURE WORKS','Sales & returns','#e9f2ee','#007668'],
+['120 Years of Olympic History',1,'A TopoJSON map and medal analysis covering 134,731 athletes from 1896 to 2016.','OLYMPIC HISTORY','Athletes & medals','#181933','#fbb35f'],
+['US & China Financial Reporting Automation',1,'Merck · Excel automation for recurring finance reports.'],
+['Core Banking ETL & Management Reporting',2,'Blutech · Bank Alfalah executive reporting and SSIS pipelines.'],
+['Financial & R&D Accolade Dashboards',1,'Merck · Qlik Sense stage-gate and financial reporting.'],
+['T-SQL Customer Segmentation & Pipeline',2,'Blutech · Customer analysis with SQL Server.'],
+['T-SQL & Relational Query Workbook',2,'DataCamp · Relational joins, filtering and aggregation.'],
+['Python Analytical Modeling',3,'Frankfurt UAS · Data analysis and modeling for High Integrity Systems.']]
+const github='https://github.com/AghaShayan509/',repos=['bmw-executive-dashboard','adventure-works-powerbi-dashboard','olympic-history-120-years-powerbi',null,null,null,null,'DataCamp',null]
+const photos=[['bmw-175239.png','bmw-175357.png','bmw-175436.png','bmw-175455.png'],['cover-adventure-works.webp','adventure-works-overview.png','adventure-works-customer-detail.jpg'],['olympic-history-dashboard.jpg'],[],[],[],[],[],[]]
+const slugs=['bmw-executive-dashboard','adventure-works-dashboard','olympic-history-powerbi-dashboard','financial-reporting-automation','core-banking-etl-reporting','financial-rd-portfolio-dashboards','tsql-customer-segmentation','sql-relational-query-workbook','python-modern-data-academic']
+const stories=[
+['How did deliveries, battery-electric adoption and margins move together?','I modeled annual BMW Group releases using a 1,728-row fact table with calendar, model and market dimensions. Monthly and model-level breakdowns are estimates calibrated to published totals.','Deliveries increased from 2,450,854 in 2024 to 2,463,681 in 2025. Battery-electric share rose from 17.4% to 17.9%, while automotive EBIT margin fell from 6.3% to 5.3%. The report uses DAX measures, inline SVG indicators and synchronized filters.'],
+['Did revenue and order volume both meet their targets?','I connected eight tables and built two views of the January 2016 to June 2017 Adventure Works sample. The first tracks sales, returns and weekly profit. The second breaks down purchases by customer.','The monthly view shows $1.83M in revenue against a $1.77M target. Orders reached 2,146 against a goal of 2,165. The customer page lets readers investigate the mix behind those figures.'],
+['Which countries and sports accounted for the most medals?','I paired a custom TopoJSON map with filters for Games, city, season, sport and country. A text filter lets readers look up an athlete.','The report counts 39,783 medals across 134,731 athletes. Athletics leads the sports ranking with 3,969 medals. Smart narratives update the summary with each selection.'],
+['How could finance teams reduce manual work each month?','At Merck, I developed automated Excel financial reporting for operations teams in the US and China as an alternative to custom Qlik Sense development.','The reporting solution avoided about €1 million in annual costs.'],
+['How can banking teams reduce recurring data loading and report processing times?','At Blutech, I tuned SQL Server, SSIS and SSAS pipelines supporting Bank Alfalah, standardized executive Power BI and SSRS reporting, and documented source mappings and dimensional models.','Pipeline tuning increased data-loading efficiency by 15%. Standardising the executive reports cut recurring report processing time by 30%.'],
+['Which R&D projects need a closer financial review?','I created reusable DAX measures, an Excel and VBA R&D portfolio model and Accolade stage-gate dashboards for reviewing project finances, milestones and risk.','Across the wider management dashboard automation work, recurring reporting time fell by 15%.'],
+['How can reporting teams reuse customer segments?','I worked on SQL Server queries and pipeline logic for customer segmentation at Blutech Consulting.','The work used T-SQL to prepare consistent customer groups for reporting. Customer records and business rules remain private.'],
+['How do table relationships change query results?','The DataCamp workbook brings together SQL exercises on joining related tables.','Use the repository below to review the joins and SQL examples.'],
+['How can data preparation and analytical modeling be applied to coursework?','In my High Integrity Systems coursework at Frankfurt University of Applied Sciences, I use Python for data preparation, statistics and machine learning.','My academic work uses Python, pandas, Azure, Snowflake, Databricks and Apache Spark.']]
+
+

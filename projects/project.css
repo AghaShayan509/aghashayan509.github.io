@@ -1,0 +1,15 @@
+.case-gallery { margin: 30px 0 46px; }
+.case-gallery figure { margin: 0; }
+.case-gallery figure > a { display: block; margin: 0; padding: 0; }
+.case-gallery [data-image] { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; background: var(--ink); }
+.case-gallery figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.case-gallery figcaption a { padding: 4px; }
+.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.gallery-controls button { min-width: 44px; padding: 8px 14px; }
+.gallery-thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.screenshot-thumb { width: min(112px, 24%); padding: 4px; border-radius: 8px; }
+.screenshot-thumb img { height: 58px; width: 100%; object-fit: contain; }
+.screenshot-thumb[aria-pressed=true] { border: 2px solid var(--lime); }
+.case h2 { font-size: clamp(30px, 4vw, 48px); }
+.case-links { margin: 24px 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.case-links .action { padding: 12px 18px; }

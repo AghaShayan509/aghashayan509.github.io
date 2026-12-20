@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project | Agha Shayan</title><meta name="robots" content="noindex"><link rel="stylesheet" href="../style.css"></head><body><main class="case"><h1>Project portfolio</h1><p><a href="../index.html#projects">Browse projects →</a></p></main><script>
+const old = {'bmw':'bmw-executive-dashboard','adventure-works':'adventure-works-dashboard','olympics':'olympic-history-powerbi-dashboard','reporting-automation':'financial-reporting-automation','banking-etl':'core-banking-etl-reporting','accolade':'financial-rd-portfolio-dashboards','segmentation':'tsql-customer-segmentation','sql-workbook':'sql-relational-query-workbook','his':'python-modern-data-academic'};
+const query = new URLSearchParams(location.search);
+const id = old[query.get('id')];
+if (id) location.replace(id + '/' + (query.get('category') ? '?category=' + encodeURIComponent(query.get('category')) : ''));
+</script></body></html>
