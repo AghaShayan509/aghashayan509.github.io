@@ -8,6 +8,7 @@ The site was recovered from the approved ChatGPT Sites source rather than recrea
 - Olympic dashboard screenshot: https://github.com/AghaShayan509/olympic-history-120-years-powerbi
 - DataCamp workbook: https://github.com/AghaShayan509/DataCamp
 - Credential previews: original certificate files and credential pages supplied or accessible to the portfolio owner.
+- The three Microsoft certification PDFs contain raster images approximately 900 pixels wide. Their original pixels are preserved in lossless WebP previews, and the viewer limits enlargement to the original dimensions.
 - Recommendations: original published LinkedIn recommendation texts and profile photographs.
 - CV: supplied latest CV, with private telephone and residence-permit details redacted in the public download.
 - Fonts: Oswald and DM Sans, with their original licenses included.

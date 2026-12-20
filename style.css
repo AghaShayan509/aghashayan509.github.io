@@ -67,8 +67,8 @@ body { overflow-x: clip; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 .person, .ring img { height: auto; }
-.skip-index { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 12px 18px; background: var(--lime); color: var(--ink); transform: translateY(-160%); }
-.skip-index:focus { transform: none; }
+.skip-index { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 12px 18px; background: var(--lime); color: var(--ink); transform: translateY(-160%); opacity: 0; pointer-events: none; }
+.skip-index:focus { transform: none; opacity: 1; pointer-events: auto; }
 section[id] { scroll-margin-top: 20px; }
 .icons a, .round { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
 .icons a:hover { background: var(--lime); color: var(--ink); }
@@ -137,4 +137,56 @@ nav a:hover, button.active:hover { color: var(--ink); background: var(--lime); }
   header .bio { padding-top: 0; }
   header .dock { position: relative; inset: auto; transform: none; width: 100%; justify-content: center; flex-wrap: wrap; border-radius: 0; }
   header .icons a { width: 44px; height: 44px; }
+}
+.cert-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cert-toolbar select, .cert-toolbar input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: .85em;
+  background: var(--ink);
+}
+#certnav { margin: 12px 0; }
+.cert-row[aria-pressed="true"] { color: var(--lime); }
+.certificate-preview img { width: auto; max-width: 100%; margin: auto; }
+#viewer.certificate-viewer img { width: auto; max-width: 100%; margin: 0 auto; display: block; }
+.recommender { height: clamp(110px, 9.5vw, 154px); }
+.recommender > div { min-width: 0; }
+.recommender h3, .recommender small, #author .relationship, .recommendation-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.recommender h3 { font-size: clamp(24px, 2.4vw, 40px); -webkit-line-clamp: 2; }
+.recommender small { -webkit-line-clamp: 2; }
+#author .relationship { -webkit-line-clamp: 2; height: 2.88em; margin-top: 12px; }
+.recommendation-preview { -webkit-line-clamp: 4; height: 6.4em; margin: 16px 0; }
+.recommendation-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#author .recommendation-actions .action { margin: 0; padding: 9px 14px; }
+#author .read-recommendation { background: var(--lime); color: var(--ink); }
+#author .read-recommendation:hover { background: white; }
+#recommendation-dialog {
+  width: min(92vw, 780px);
+  max-width: 92vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 3vw, 36px);
+}
+#recommendation-dialog .close-recommendation { float: right; margin: 0 0 10px 10px; }
+#recommendation-dialog .recommendation-full { clear: both; }
+#recommendation-dialog .recommendation-designation, #recommendation-dialog .recommendation-relationship {
+  font-size: .85em;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .cert-toolbar select, .cert-toolbar input { font-size: 13px; padding: 10px 8px; }
+  .recommender { height: 116px; }
 }

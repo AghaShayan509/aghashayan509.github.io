@@ -96,8 +96,9 @@ const viewer = $('#viewer');
 let viewerCarousel;
 let lastFocus;
 const viewerImage = viewer.querySelector('img');
-function openViewer(title, images, description, references = '') {
+function openViewer(title, images, description, references = '', certificate = false) {
   lastFocus = document.activeElement;
+  viewer.classList.toggle('certificate-viewer', certificate);
   viewer.querySelector('h3').textContent = title;
   viewer.querySelector('p').textContent = description;
   viewer.querySelector('.refs').innerHTML = references;
@@ -195,10 +196,11 @@ $('#matrix').innerHTML = [
   'Academic data platforms · Microsoft Azure, Snowflake, Databricks and Apache Spark'
 ].map(text => '<div class="row">'+text+'</div>').join('');
 
-const certCategories = ['All ('+certificates.length+')', ...new Set(certificates.map(cert => cert.category))];
+const sortedCertificates = [...certificates].sort((a, b) => b.date.localeCompare(a.date));
+const certCategories = ['All certificates ('+certificates.length+')', ...new Set(sortedCertificates.map(cert => cert.category))];
 let certificateCarousel;
 let certCategory = 0;
-let matching = certificates;
+let matching = sortedCertificates;
 function certificateDetails(cert) {
   const credential = cert.verificationUrl ? '<a class="action" href="'+escape(cert.verificationUrl)+'" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>' : '';
   return '<small>'+escape(cert.issuer)+' · '+escape(cert.date)+'</small><h3>'+escape(cert.title)+'</h3><p>'+escape(cert.skills.join(' · '))+'</p>'+(cert.credentialId ? '<small>Credential ID '+escape(cert.credentialId)+'</small>' : '')+(cert.expirationDate ? '<small>Expires '+escape(cert.expirationDate)+'</small>' : '')+credential;
@@ -207,19 +209,22 @@ function showCertificate(cert) {
   $('#paper').innerHTML = '<button type="button" class="certificate-preview" aria-label="Enlarge '+escape(cert.title)+'"><img loading="lazy" src="'+escape(cert.image)+'" alt="'+escape(cert.title)+' certificate"></button>'+certificateDetails(cert);
   $('.certificate-preview').onclick = () => {
     const links = cert.verificationUrl ? '<a href="'+escape(cert.verificationUrl)+'" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>' : '';
-    openViewer(cert.title, [cert.image], cert.issuer+' · '+cert.date, links);
+    openViewer(cert.title, [cert.image], cert.issuer+' · '+cert.date, links, true);
   };
 }
 function filterCertificates() {
   const query = $('#search').value.trim().toLowerCase();
-  matching = certificates.filter(cert => (!certCategory || cert.category === certCategories[certCategory])
+  matching = sortedCertificates.filter(cert => (!certCategory || cert.category === certCategories[certCategory])
     && [cert.title, cert.issuer, ...cert.skills].join(' ').toLowerCase().includes(query));
   $('#certlist').innerHTML = matching.length ? matching.map((cert, i) =>
-    '<button type="button" class="cert-row" data-cert="'+i+'"><img src="'+escape(cert.image)+'" alt="" width="68" height="46" loading="lazy"><span>'+escape(cert.title)+'<small>'+escape(cert.issuer)+'</small></span><span aria-hidden="true">→</span></button>'
+    '<button type="button" class="cert-row" data-cert="'+i+'" aria-pressed="false"><img src="'+escape(cert.image)+'" alt="" width="68" height="46" loading="lazy"><span>'+escape(cert.title)+'<small>'+escape(cert.issuer)+' · '+escape(cert.date)+'</small></span><span aria-hidden="true">→</span></button>'
   ).join('') : '<p>No matching credentials.</p>';
   if (matching.length) {
     $('#certnav').hidden = false;
-    certificateCarousel = carousel($('#certnav'), matching, showCertificate);
+    certificateCarousel = carousel($('#certnav'), matching, (cert, index) => {
+      showCertificate(cert);
+      document.querySelectorAll('[data-cert]').forEach((row, i) => row.setAttribute('aria-pressed', String(i === index)));
+    });
   } else {
     $('#certnav').hidden = true;
     $('#paper').innerHTML = '<p>Choose another category or search term.</p>';
@@ -227,24 +232,43 @@ function filterCertificates() {
   document.querySelectorAll('[data-cert]').forEach(button => button.onclick = () =>
     certificateCarousel.move(Number(button.dataset.cert)));
 }
-function selectCertCategory(index) {
-  certCategory = index;
-  chips($('#certfilters'), certCategories, index, selectCertCategory);
+$('#certfilters').innerHTML = certCategories.map((label, index) =>
+  '<option value="'+index+'">'+escape(label)+'</option>'
+).join('');
+$('#certfilters').addEventListener('change', event => {
+  certCategory = Number(event.target.value);
   filterCertificates();
-}
+});
 $('#search').addEventListener('input', filterCertificates);
 $('#cert-count').textContent = certificates.length;
-selectCertCategory(0);
+filterCertificates();
 swipe($('#paper'), direction => certificateCarousel?.step(direction));
 
 const recLink = 'https://www.linkedin.com/in/aghashayan/details/recommendations/';
 $('#rec-count').textContent = recommendations.length;
+const recommendationDialog = $('#recommendation-dialog');
+let recommendationFocus;
+function openRecommendation(rec, button) {
+  recommendationFocus = button;
+  $('#recommendation-title').textContent = rec.name;
+  recommendationDialog.querySelector('.recommendation-designation').textContent = rec.designation;
+  recommendationDialog.querySelector('.recommendation-relationship').textContent = rec.dateRelationship;
+  recommendationDialog.querySelector('.recommendation-full').textContent = rec.text;
+  recommendationDialog.querySelector('.recommendation-profile').href = rec.url;
+  recommendationDialog.showModal();
+  recommendationDialog.scrollTop = 0;
+  recommendationDialog.querySelector('.close-recommendation').focus();
+}
+recommendationDialog.querySelector('.close-recommendation').onclick = () => recommendationDialog.close();
+recommendationDialog.addEventListener('close', () => recommendationFocus?.focus());
 if (recommendations.length) {
   $('#choose').hidden = false;
   $('#choose').innerHTML = recommendations.map((rec, i) => '<option value="'+i+'">'+escape(rec.name)+'</option>').join('');
   const recommend = carousel($('#recnav'), recommendations, (rec, index) => {
     $('#choose').value = index;
-    $('#author').innerHTML = '<div class="recommender">'+(rec.localImage ? '<img src="'+escape(rec.localImage)+'" alt="" width="66" height="66" loading="lazy">' : '')+'<div><h3>'+escape(rec.name)+'</h3><small>'+escape(rec.designation)+'</small></div></div><small class="relationship">'+escape(rec.dateRelationship)+'</small><blockquote>'+escape(rec.text)+'</blockquote><a class="action" href="'+escape(rec.url)+'" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>';
+    $('#author').innerHTML = '<div class="recommender">'+(rec.localImage ? '<img src="'+escape(rec.localImage)+'" alt="" width="66" height="66" loading="lazy">' : '')+'<div><h3>'+escape(rec.name)+'</h3><small>'+escape(rec.designation)+'</small></div></div><small class="relationship">'+escape(rec.dateRelationship)+'</small><blockquote class="recommendation-preview">'+escape(rec.text)+'</blockquote><div class="recommendation-actions"><button type="button" class="action read-recommendation" aria-haspopup="dialog">Read more</button><a class="action" href="'+escape(rec.url)+'" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div>';
+    const readMore = $('#author .read-recommendation');
+    readMore.onclick = () => openRecommendation(rec, readMore);
   });
   $('#choose').onchange = event => recommend.move(Number(event.target.value));
   swipe($('#author'), direction => recommend.step(direction));

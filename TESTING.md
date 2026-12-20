@@ -28,3 +28,9 @@ The latest CV was checked against the available professional profiles and the pr
 New source and documentation text was reviewed with be-human guidance. A local scan of 25 source and documentation files (excluding original recommendation text) found zero Unicode format characters, zero em dashes, and no flagged placeholder or generic marketing phrases. The remove-ai-marks service was unavailable; no AI watermark-removal or detector-evasion claim is made.
 
 The approved source was the visual baseline. Its owner-only preview requests sign-in, so browser comparison used the exact recovered original source.
+
+## Recommendation and certificate update
+
+Playwright rechecked all nine viewport widths, all 14 recommendation previews and dialogs, certificate date ordering, category and text filters, the updated Coursera URL and certificate image sizing. The recommendation card height and carousel control position varied by 0 pixels across all 14 records at each width. No local asset requests failed, JavaScript errors occurred or axe violations were found at 1440px and 390px.
+
+The three Microsoft certificate images were extracted at their native resolution and exported to lossless WebP. The viewer displays them at or below their source dimensions to avoid pixelation from enlargement.
